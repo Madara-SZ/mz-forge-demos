@@ -114,3 +114,22 @@ casa4 https://images.unsplash.com/photo-1593696140826-c58b021acf8b?auto=format&f
 4145190 https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg?auto=compress&cs=tinysrgb&w=1300
 4056535 https://images.pexels.com/photos/4056535/pexels-photo-4056535.jpeg?auto=compress&cs=tinysrgb&w=1300
 4101144 https://images.pexels.com/photos/4101144/pexels-photo-4101144.jpeg?auto=compress&cs=tinysrgb&w=1300
+4625615 https://images.pexels.com/photos/4625615/pexels-photo-4625615.jpeg
+1805600 https://images.pexels.com/photos/1805600/pexels-photo-1805600.jpeg
+897270 https://images.pexels.com/photos/897270/pexels-photo-897270.jpeg
+7518737 https://images.pexels.com/photos/7518737/pexels-photo-7518737.jpeg
+897251 https://images.pexels.com/photos/897251/pexels-photo-897251.jpeg
+7697390 https://images.pexels.com/photos/7697390/pexels-photo-7697390.jpeg
+3356170 https://images.pexels.com/photos/3356170/pexels-photo-3356170.jpeg
+3065096 https://images.pexels.com/photos/3065096/pexels-photo-3065096.jpeg
+853427 https://images.pexels.com/photos/853427/pexels-photo-853427.jpeg
+3993449 https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg
+maquina7 https://images.unsplash.com/photo-1648221122323-572c13a31663
+barbearia4 https://images.unsplash.com/photo-1792523297859-6b92444b583c
+degrade2 https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5
+degrade7 https://images.unsplash.com/photo-1562004760-aceed7bb0fe3
+corte5 https://images.unsplash.com/photo-1568339434343-2a640a1a9946
+escova0 https://images.unsplash.com/photo-1580618672591-eb180b1a973f
+coloracao0 https://images.unsplash.com/photo-1712213396688-c6f2d536671f
+coloracao6 https://images.unsplash.com/photo-1785456283212-338f5bc44d50
+7755461 https://images.pexels.com/photos/7755461/pexels-photo-7755461.jpeg (recortada)
