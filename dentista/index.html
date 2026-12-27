@@ -233,6 +233,13 @@ html:not(.parado) .capaIm:hover img{transform:scale(1.05)}
 
 /* Cabeçalho em telas médias: a marca não encolhe; o registro profissional desce de linha. */
 .topo .w{flex-wrap:wrap;row-gap:8px}.topo .marca{min-width:max-content}.topo #info{min-width:0}
+
+/* v05: texto dos botões inteiro no celular, contraste dos botões e campo de nome no pedido de visita. */
+#visita input{width:100%;min-width:0;color:var(--ink);border:1px solid color-mix(in srgb,var(--mut) 55%,transparent);border-radius:14px;padding:12px;font-size:16px;background:var(--bg);min-height:49px;font-weight:500}
+.opcoesForm .linkBtn{white-space:nowrap;overflow-wrap:normal;flex:none}#verPlano{width:auto;flex:1}
+.escuro .acao,.escuro #ad,.escuro .multiplas :checked+span{background:var(--a);color:var(--aink)}
+body:not(.escuro) dialog .cheio{background:var(--h);color:var(--hink)}
+.escuro input[type=radio],.escuro input[type=checkbox]{accent-color:var(--a)}
 </style>
 
 <meta property="og:url" content="https://madara-sz.github.io/mz-forge-demos/dentista/"><meta property="og:site_name" content="MZ Forge"><meta property="og:image" content="https://madara-sz.github.io/mz-forge-demos/midia/clinica3.jpg"><link rel="canonical" href="https://madara-sz.github.io/mz-forge-demos/dentista/"></head><body data-demo="dentista" class="claro">
@@ -284,7 +291,7 @@ modal.addEventListener('click',e=>{if(e.target===modal)fecha()})
 $('#info').onclick=()=>mostra(S.nome,'<p>'+esc(document.querySelector('#info span').textContent)+'</p><p>'+esc(S.endereco)+', Cidade Exemplo</p><small>Identidade, registros e endereço fictícios.</small>')
 $('#cats').innerHTML=['Todos',...cats].map(c=>'<button type="button">'+c+'</button>').join('')
 $('#cats').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;lista();if(vivo())gsap.from('#produtos .card',{y:46,rotateX:-14,transformPerspective:900,transformOrigin:'50% 100%',duration:.7,stagger:{amount:.35},ease:'expo.out',clearProps:'transform'});if(window.ScrollTrigger)ScrollTrigger.refresh();e.target.scrollIntoView({block:'nearest',inline:'nearest'})}}
-$('#q').oninput=()=>lista()
+$('#q').oninput=()=>{if($('#q').value.trim())cat='Todos';lista()}
 const valor=p=>p.preco==null?'<small>'+semP+'</small>':'<span>'+(p.g&&p.g.some(g=>g.um&&g.o.some(o=>o[1]>0))?'<small>a partir de </small>':'')+din(p.preco)+(p.u?'<small> /'+p.u+'</small>':'')+'</span>'
 function lista(){
  for(const b of $('#cats').children)b.setAttribute('aria-pressed',b.textContent===cat)
@@ -338,18 +345,18 @@ function sacola(){
  }
  $('#bagBtn').onclick=$('#fixo').onclick=e=>{deOnde(e.currentTarget);sacola()}
 // Próximos dias úteis. Horários de exemplo até a casa informar os dela.
-function dias(){const r=[];for(let i=1;r.length<9;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay())r.push(d)}return r}
+function dias(){const r=[];for(let i=1;r.length<9;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()&&!(d.getMonth()===11&&d.getDate()===25||!d.getMonth()&&d.getDate()===1))r.push(d)}return r}
 const dt=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','')
 function horas(ds){const r=[],ag=new Date(),hoje=dt(ag)===ds;for(let m=540;m<1110;m+=S.passoAgenda||40){if(m>=720&&m<780)continue;r.push([String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),hoje&&m<=ag.getHours()*60+ag.getMinutes()+30])}return r}
 const campo=(n,l,ph,req=1,tipo='text')=>'<label class="lb">'+l+'<input class="cp" type="'+tipo+'" name="'+n+'" placeholder="'+(ph||'')+'" maxlength="90" '+(req?'required':'')+'></label>'
 const sel=(n,l,o)=>'<label class="lb">'+l+'<select class="cp" name="'+n+'">'+o.map(x=>'<option>'+x+'</option>').join('')+'</select></label>'
 function fechar(){
  if(!itens.length)return sacola()
- const serv=itens.some(i=>!i.plano&&acha(i.id).serv),prod=itens.some(i=>!acha(i.id).serv),ds=dias().map(dt)
+ const serv=!itens.some(i=>/\d\d\/\d\d/.test(i.plano||''))&&itens.some(i=>!i.plano&&acha(i.id).serv),prod=itens.some(i=>!acha(i.id).serv),ds=dias().map(dt)
  mostra(serv?S.txt.final:'Confirmar preferências','<form id="fin">'+
  (orc&&!cons?campo('carro','Carro','Ex.: Gol 1.6 2014')+'<label class="lb">O que está acontecendo?<textarea class="cp" name="sintoma" rows="2" maxlength="240" placeholder="Ex.: barulho na roda ao frear"></textarea></label>'+sel('anda','O carro está andando?',['Sim','Não, precisa de guincho']):'')+
  (S.pet&&serv?campo('pet','Nome do pet','Ex.: Mel')+sel('porte','Porte',['Pequeno, até 10 kg','Médio, de 10 a 25 kg','Grande, acima de 25 kg']):'')+
- (serv?'<fieldset><legend>'+(cons?'Melhor dia':orc?'Melhor dia para levar':'Escolha o dia')+'</legend><div class="chips">'+ds.map((d,i)=>'<label><input type="radio" name="dia" value="'+d+'" '+(i===1?'checked':'')+'><span>'+d.split(', ')[1]+'<small>'+d.split(', ')[0]+'</small></span></label>').join('')+'</div></fieldset>'+(orc?sel('hora','Período',['Manhã','Tarde','Tanto faz']):'<fieldset><legend>Horário</legend><small>'+(S.previa?'Exemplos. ':'')+'A casa confirma o horário livre.</small><div class="chips q" id="hs"></div></fieldset>'):'')+
+ (serv?'<fieldset><legend>'+(cons?'Melhor dia':orc?'Melhor dia para levar':'Escolha o dia')+'</legend><div class="chips">'+ds.map((d,i)=>'<label><input type="radio" name="dia" value="'+d+'" '+(i===1?'checked':'')+'><span>'+d.split(', ')[1]+'<small>'+d.split(', ')[0]+'</small></span></label>').join('')+'</div></fieldset>'+(orc?(itens.some(i=>/\d\d:\d\d/.test(i.plano||''))?'':sel('hora','Período',['Manhã','Tarde','Tanto faz'])):'<fieldset><legend>Horário</legend><small>'+(S.previa?'Exemplos. ':'')+'A casa confirma o horário livre.</small><div class="chips q" id="hs"></div></fieldset>'):'')+
  (prod?sel('modo','Como receber?',['Retirar na loja',S.fretes?'Entrega':'Entrega, a combinar com a loja'])+'<div id="end">'+(S.fretes?sel('bairro','Bairro',Object.keys(S.fretes)):'')+campo('rua','Endereço','Rua, número e bairro')+'</div>'+(S.encomenda?campo('quando','Para quando?','Ex.: sábado, 15h'):''):'')+
  campo('nome','Nome fictício','Ex.: Ana')+(prod?sel('pag','Forma de pagamento',['Pix','Cartão','Dinheiro']):'')+
  '<button class="cheio tudo">Revisar</button></form><button type="button" class="lk" id="volta">Voltar</button>')
@@ -441,7 +448,7 @@ function particulas(){const c=$('#po');if(!c)return;const x=c.getContext('2d'),q
 ;(()=>{
 const q=s=>document.querySelector(s),tipo=document.body.dataset.demo,app=q('#app')
 const dias=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
-const datas=Array.from({length:45},(_,i)=>{let d=new Date();d.setDate(d.getDate()+1+i);return d}).filter(d=>d.getDay()!==0)
+const datas=Array.from({length:45},(_,i)=>{let d=new Date();d.setDate(d.getDate()+1+i);return d}).filter(d=>d.getDay()!==0&&!(d.getMonth()===11&&d.getDate()===25||!d.getMonth()&&d.getDate()===1))
 const rotulo=d=>dias[d.getDay()]+' · '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})
 const hora=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
 const dur=n=>n<60?n+' min':Math.floor(n/60)+'h'+(n%60?' '+n%60+' min':'')
